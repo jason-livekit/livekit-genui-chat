@@ -1,0 +1,244 @@
+/*
+ * Brand override for the Osano cookie consent dialog (loaded via a third-party
+ * <script> tag, so it can't consume design-system components directly).
+ * Class names are Osano's public customization API — see
+ * https://docs.osano.com/css-for-customizing-/-styling-osano-cmp
+ */
+
+.osano-cm-window {
+  @apply font-sans;
+}
+
+.osano-cm-toggle {
+  .osano-cm-input {
+    + .osano-cm-switch {
+      @apply bg-bg3 border-separator2 h-4 w-8 rounded-[4px] border;
+
+      &:before {
+        content: 'off';
+        @apply text-fg3 text-xxs text-mono-caps top-0 right-10 left-auto border-0 indent-0 leading-4;
+      }
+
+      &:after {
+        @apply bg-bg0 border-fg4 size-4 rounded-[3px] border;
+      }
+    }
+
+    &:checked + .osano-cm-switch {
+      @apply bg-bgAccentPrimary2 border-fgAccentPrimary2;
+
+      &:before {
+        content: 'on';
+        @apply text-fg1;
+      }
+
+      &:after {
+        @apply bg-fgAccentPrimary1 border-transparent;
+      }
+    }
+
+    &:focus,
+    &:focus-visible {
+      + .osano-cm-switch:before {
+        @apply text-fgAccentPrimary1;
+      }
+    }
+  }
+
+  .osano-cm-input:disabled:checked + .osano-cm-switch {
+    @apply cursor-not-allowed opacity-30;
+
+    &:before {
+      content: 'required';
+    }
+  }
+
+  .osano-cm-input:disabled + .osano-cm-label {
+    @apply pointer-events-none;
+  }
+}
+
+.osano-cm-widget {
+  @apply bg-bg2 border-separator1 text-fg1 rounded-full border shadow-md;
+}
+
+.osano-cm-dialog.osano-cm-dialog--type_bar {
+  @apply bg-bg2 border-separator1 text-fg1 border shadow-none;
+  @apply grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-[minmax(420px,1fr)_minmax(200px,1fr)];
+  @apply right-0 left-0 w-full overflow-visible p-4;
+  @apply md:left-auto md:m-2 md:max-w-sm md:grid-cols-1! md:rounded-lg;
+
+  .osano-cm-close {
+    @apply top-3 right-3 m-0;
+  }
+
+  &:has(.osano-cm-close) {
+    .osano-cm-content {
+      @apply mr-8 w-auto md:mr-0 md:max-w-[420px];
+
+      .osano-cm-message {
+        @apply mr-8;
+      }
+    }
+  }
+
+  .osano-cm-content {
+    @apply mb-0 w-auto flex-auto text-sm text-pretty;
+
+    .osano-cm-message {
+      display: block;
+    }
+
+    .osano-cm-drawer-links {
+      @apply mt-4;
+    }
+
+    #osano-cm-dialog-toggle-group {
+      @apply grid grid-cols-1 pl-2;
+
+      .osano-cm-toggle {
+        @apply flex-row-reverse justify-between;
+      }
+    }
+
+    .osano-cm-list {
+      @apply mb-0 list-outside pl-6;
+    }
+
+    .osano-cm-usage-list {
+      @apply my-4;
+
+      .osano-cm-list-item {
+        @apply pt-2;
+      }
+    }
+  }
+
+  .osano-cm-buttons {
+    @apply m-0 w-full max-w-none min-w-0 flex-1 flex-col;
+
+    .osano-cm-button {
+      @apply m-0 w-full flex-auto whitespace-nowrap;
+    }
+  }
+}
+
+.osano-cm-info-dialog {
+  @apply bg-transparent backdrop-blur-none;
+
+  .osano-cm-info {
+    @apply flex flex-col;
+    @apply bg-bg2 border-separator1 text-fg1 w-full max-w-none shadow-none drop-shadow-lg;
+    @apply sm:top-auto sm:right-0 sm:bottom-0 sm:m-2 sm:max-w-sm sm:rounded-md sm:border;
+    @apply sm:max-h-[calc(100dvh-16px)] sm:transform-none sm:animate-none;
+
+    .osano-cm-info-views {
+      @apply scroll-fade-t scrollbar-thin overflow-hidden overscroll-contain pb-7;
+    }
+
+    .osano-cm-header,
+    .osano-cm-info-dialog-header {
+      background-image: none;
+    }
+
+    .osano-cm-header {
+      @apply text-fg0 py-2;
+    }
+
+    .osano-cm-info-dialog-header {
+      @apply border-separator1 bg-bg2! h-12 flex-0 shrink-0 grow-0 border-b sm:h-10;
+    }
+
+    .osano-cm-info-views {
+      @apply flex-1 overflow-x-hidden overflow-y-auto;
+    }
+
+    .osano-cm-disclosure {
+      @apply border-separator1 mx-0 px-0;
+
+      .osano-cm-toggle {
+        @apply text-fg1;
+      }
+
+      > .osano-cm-list {
+        @apply bg-bg2;
+
+        > .osano-cm-list-item {
+          @apply mx-0 px-0;
+
+          + .osano-cm-list-item {
+            @apply border-t-0 pt-0;
+          }
+        }
+
+        .osano-cm-disclosure-item,
+        .osano-cm-list-item--type_no-results {
+          @apply bg-bg1 border-separator1 rounded border p-3;
+
+          .osano-cm-title {
+            @apply font-mono;
+          }
+        }
+      }
+    }
+
+    .osano-cm-view {
+      @apply pt-4;
+    }
+
+    .osano-cm-list {
+      @apply mt-8;
+    }
+
+    .osano-cm-list.osano-cm-disclosure__list,
+    .osano-cm-list.osano-cm-disclosure__list .osano-cm-disclosure-item {
+      @apply mt-0;
+    }
+
+    .osano-cm-label {
+      @apply text-fg0 text-sm;
+    }
+
+    .osano-cm-save.osano-cm-button {
+      @apply absolute inset-x-2 bottom-2 w-auto shadow-[0_16px_0_oklch(var(--lk-color-bg2))];
+    }
+  }
+}
+
+.osano-cm-link {
+  @apply text-fg1 hover:text-fg0 focus:text-fg0 focus-visible:outline-fgAccentPrimary1 font-normal! underline-offset-2 hover:underline focus-visible:outline-1 focus-visible:outline-offset-0;
+}
+
+.osano-cm-toggle {
+  @apply rounded-[2px] focus-visible:outline-none;
+  @apply focus-visible:ring-fgAccentPrimary1 focus-visible:ring-offset-bg2 focus-visible:ring-1 focus-visible:ring-offset-4;
+}
+
+.osano-cm-buttons {
+  @apply flex flex-wrap gap-2;
+}
+
+.osano-cm-button {
+  @apply bg-fg0 text-bg1 hover:bg-fg1;
+  @apply font-sans font-semibold pointer-coarse:text-sm!;
+  @apply min-h-10 rounded border-0 px-3 py-0 font-sans text-sm font-semibold transition-colors pointer-coarse:min-h-12 pointer-coarse:rounded-md;
+  @apply focus-visible:ring-fgAccentPrimary1 focus-visible:ring-offset-bg1 focus-visible:ring-1 focus-visible:ring-offset-2 focus-visible:outline-hidden;
+}
+
+.osano-cm-toggle input[type='checkbox'] {
+  accent-color: var(--color-fgAccentPrimary1);
+}
+
+.osano-cm-close {
+  @apply stroke-fg3 hover:stroke-fg0 focus:stroke-fg0 grid transform-none! place-items-center;
+  @apply focus-visible:bg-bg2 focus-visible:border-transparent focus-visible:outline-none;
+  @apply focus-visible:ring-fgAccentPrimary1 focus-visible:ring-offset-bg2 focus-visible:ring focus-visible:ring-1 focus-visible:ring-offset-2;
+
+  svg {
+    @apply size-4! stroke-1!;
+  }
+}
+
+.osano-cm-powered-by {
+  display: none;
+}

@@ -1,0 +1,21 @@
+<box border surface={props.highlighted ? "accent" : "bg1"} radius="lg" padding={5} gap={4}>
+  <box direction="row" justify="between" align="center" gap={2}>
+    <title size="md">{props.name}</title>
+    {#if props.badge}<badge variant="accent">{props.badge}</badge>{/if}
+  </box>
+  <box direction="row" align="baseline" gap={1}>
+    <title size="xl">{props.price}</title>
+    {#if props.period}<text size="sm" tone="fg3">{props.period}</text>{/if}
+  </box>
+  {#if props.description}<text size="sm" tone="fg2">{props.description}</text>{/if}
+  <separator/>
+  <box gap={2}>
+    {#each props.features ?? [] as feature}
+      <box direction="row" gap={2} align="center">
+        <icon name="check" tone="success" size="sm"/>
+        <text size="sm">{feature}</text>
+      </box>
+    {/each}
+  </box>
+  <button variant={props.highlighted ? "primary" : "secondary"} size="lg" onClick={props.onSelect}>{props.cta}</button>
+</box>

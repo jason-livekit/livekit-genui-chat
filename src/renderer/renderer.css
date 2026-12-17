@@ -1,0 +1,101 @@
+/* Bytes: tokens, base styles and component utilities. */
+@import '@repo/bytes-react/tailwind.css';
+
+/* Tailwind must also see the class names used by our crew and the extra branch components. */
+@source '../renderer';
+@source '../chat';
+@source '../../vendor/bytes-react/src/lib';
+@source '../../vendor/cloud';
+
+/* Fonts: Public Sans (Google Fonts, linked in index.html) and CommitMono (OFL, vendored).
+   TWK Everett is skipped: the catalog's largest title is 2xl, and Everett starts at 3xl. */
+@font-face {
+  font-family: 'CommitMono';
+  src: url('../../vendor/bytes-react/fonts/commit-mono-variable-font.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --font-lk-sans: 'Public Sans';
+  --font-lk-mono: 'CommitMono';
+  --font-lk-display: 'Public Sans';
+}
+
+/* Motion is the crew's decision, not the model's (see the article's Streaming section). */
+.lk-stage .lk-enter { animation: lk-row-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.lk-stage .lk-fade { animation: lk-fade-in 0.7s ease both; }
+.lk-stage .lk-flash { animation: lk-flash 0.7s ease-out; }
+@keyframes lk-row-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes lk-fade-in { from { opacity: 0; } }
+@keyframes lk-flash {
+  from {
+    box-shadow: 0 0 0 2px var(--color-fgAccentPrimary1);
+    background-color: color-mix(in oklab, var(--color-fgAccentPrimary1) 16%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-stage .lk-enter, .lk-stage .lk-fade, .lk-stage .lk-flash { animation: none; }
+}
+
+/* The generation reveal (generation.jsx, vendor/transitions). Its drawing reads these greys;
+   here they come from Bytes tokens, so they follow data-lk-theme in light and dark.
+   (html:root beats the runtime's own prefers-color-scheme rules.) */
+html:root[data-lk-theme] {
+  --gen-line: var(--color-fg4);
+  --gen-strong: var(--color-fg3);
+  --gen-ink: color-mix(in oklab, var(--color-fg1) 28%, transparent);
+  --gen-surface: var(--color-bg1);
+  --gen-text: var(--color-fg0);
+  --gen-muted: var(--color-fg3);
+  --gen-font: var(--font-lk-mono), ui-monospace, monospace;
+  /* its text variants (headings and paragraphs, in "whole chat" mode) */
+  --tig-line: var(--color-fg4);
+  --tig-strong: var(--color-fg3);
+  --tig-ink: color-mix(in oklab, var(--color-fg1) 45%, transparent);
+  --tig-surface: var(--color-bg1);
+  --tig-text: var(--color-fg0);
+  --tig-muted: var(--color-fg3);
+  --tig-font: var(--font-lk-mono), ui-monospace, monospace;
+}
+
+/* LiveKit build-in (build-in.js): patches of Bytes' dot-matrix skeleton over each piece of the
+   real UI, laid in one layer over the block. Bytes' shimmer loops; here each patch sweeps once,
+   at its own pace, starting when the patch appears. */
+.lk-build-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.lk-build-layer .lk-build-fill { position: absolute; background: color-mix(in oklab, var(--color-fg3) 70%, transparent); }
+/* the sheen: Bytes' diagonal band, brighter, so one pass reads at a glance */
+.lk-build-layer .lk-build-fill::before {
+  animation: none; background-position: 140% 0;
+  background-image: linear-gradient(100deg, transparent 0%, transparent 32%, var(--color-fg0) 50%, transparent 68%, transparent 100%);
+}
+.lk-build-layer .lk-build-fill.is-sweeping::before { animation: dot-matrix-sweep var(--lk-sweep, 520ms) cubic-bezier(0.45, 0, 0.55, 1) 1 both; }
+/* Ghost: the same build, each part a plain, very light grey fill */
+.lk-build-layer .lk-build-fill.is-ghost { background: color-mix(in oklab, var(--color-fg1) 4%, transparent); }
+/* Dimension (dimension.js): a hardware dimension drawing, thin strokes in the reveal greys.
+   Blueprint is the same drawing in the accent blue. */
+.lk-dim, .lk-dim-scan {
+  --dim-line: color-mix(in oklab, var(--color-fg4) 55%, transparent);
+  --dim-strong: color-mix(in oklab, var(--color-fg3) 55%, transparent);
+  --dim-hatch: color-mix(in oklab, var(--color-fg3) 30%, transparent);
+}
+.lk-dim.is-blueprint, .lk-dim-scan.is-blueprint {
+  --dim-line: color-mix(in oklab, var(--color-fgAccentPrimary1) 30%, transparent);
+  --dim-strong: color-mix(in oklab, var(--color-fgAccentPrimary1) 60%, transparent);
+  --dim-hatch: color-mix(in oklab, var(--color-fgAccentPrimary1) 22%, transparent);
+}
+.lk-dim { position: absolute; pointer-events: none; overflow: visible; }
+.lk-dim svg { position: absolute; inset: 0; overflow: visible; }
+.lk-dim .lk-dim-thin { fill: none; stroke: var(--dim-line); stroke-width: 0.75; }
+.lk-dim .lk-dim-center { fill: none; stroke: var(--dim-line); stroke-width: 0.75; stroke-dasharray: 12 3 2 3; }
+.lk-dim .lk-dim-outline { fill: none; stroke: var(--dim-strong); stroke-width: 1.25; stroke-linejoin: round; stroke-linecap: round; }
+.lk-dim .lk-dim-part { fill: none; stroke: var(--dim-strong); stroke-width: 0.9; stroke-linejoin: round; }
+.lk-dim .lk-dim-text { fill: none; stroke: var(--dim-line); stroke-width: 0.9; stroke-linecap: round; }
+.lk-dim .lk-dim-arrow { fill: var(--dim-strong); }
+.lk-dim .lk-dim-label { font-family: var(--gen-font); font-size: 9px; letter-spacing: 0.04em; fill: var(--dim-strong); font-variant-numeric: tabular-nums; }
+/* section hatching at 45°, in the piece's own shape */
+.lk-dim .lk-dim-hatch {
+  position: absolute;
+  background: repeating-linear-gradient(45deg, var(--dim-hatch) 0 0.75px, transparent 0.75px 6px);
+}
+/* the scan line the real piece comes in behind */
+.lk-build-layer .lk-dim-scan { position: absolute; height: 1px; pointer-events: none; background: var(--dim-strong); }

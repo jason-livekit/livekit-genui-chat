@@ -1,0 +1,19 @@
+/* Chat-only motion. Colours come from Bytes tokens. */
+
+/* A running step's title: a soft highlight sweeping across the text. */
+[data-status='running'] .lk-trace-title {
+  background: linear-gradient(90deg, var(--color-fg3) 0%, var(--color-fg3) 40%, var(--color-fg0) 50%, var(--color-fg3) 60%, var(--color-fg3) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lk-shimmer 2s linear infinite;
+}
+@keyframes lk-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -150% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-status='running'] .lk-trace-title { animation: none; }
+}

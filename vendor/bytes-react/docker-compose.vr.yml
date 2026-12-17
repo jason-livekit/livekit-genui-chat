@@ -1,0 +1,72 @@
+# Run visual regression tests in a standardised Linux container.
+#
+# Usage (from repo root):
+#   docker compose -f packages/bytes-react/docker-compose.vr.yml run --rm vrt
+#   docker compose -f packages/bytes-react/docker-compose.vr.yml run --rm vrt-update
+#
+# Or via the package.json shortcut:
+#   pnpm --filter @repo/bytes-react test:visual
+#   pnpm --filter @repo/bytes-react test:visual:update
+#   pnpm --filter @repo/bytes-react test:visual:ui   (Playwright UI on http://localhost:9324)
+
+services:
+  vrt:
+    build:
+      context: ../..
+      dockerfile: packages/bytes-react/Dockerfile.vr
+    working_dir: /work
+    volumes:
+      - ../..:/work
+      - vrt_node_modules:/work/node_modules
+    environment:
+      - CI=true
+    command: >
+      bash -c "
+        corepack enable &&
+        pnpm install --frozen-lockfile --filter=@repo/bytes-react... &&
+        pnpm exec turbo build:storybook --filter=@repo/bytes-react &&
+        pnpm --filter @repo/bytes-react exec playwright test --config=playwright.vr.config.ts
+      "
+
+  vrt-update:
+    build:
+      context: ../..
+      dockerfile: packages/bytes-react/Dockerfile.vr
+    working_dir: /work
+    volumes:
+      - ../..:/work
+      - vrt_node_modules:/work/node_modules
+    environment:
+      - CI=true
+    command: >
+      bash -c "
+        corepack enable &&
+        pnpm install --frozen-lockfile --filter=@repo/bytes-react... &&
+        pnpm exec turbo build:storybook --filter=@repo/bytes-react &&
+        pnpm --filter @repo/bytes-react exec playwright test --config=playwright.vr.config.ts --update-snapshots
+      "
+
+  vrt-ui:
+    build:
+      context: ../..
+      dockerfile: packages/bytes-react/Dockerfile.vr
+    working_dir: /work
+    volumes:
+      - ../..:/work
+      - vrt_node_modules:/work/node_modules
+    ports:
+      - '9324:9324'
+    environment:
+      - CI=true
+    stdin_open: true
+    tty: true
+    command: >
+      bash -c "
+        corepack enable &&
+        pnpm install --frozen-lockfile --filter=@repo/bytes-react... &&
+        pnpm exec turbo build:storybook --filter=@repo/bytes-react &&
+        pnpm --filter @repo/bytes-react exec playwright test --config=playwright.vr.config.ts --ui --ui-host=0.0.0.0 --ui-port=9324
+      "
+
+volumes:
+  vrt_node_modules:

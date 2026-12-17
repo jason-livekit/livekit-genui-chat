@@ -1,0 +1,62 @@
+# @repo/bytes-react
+
+> React UI components for LiveKit's `bytes` design system — Radix UI primitives wrapped with
+> Tailwind styling, CVA variants, and design tokens from `@repo/bytes-core`. Used across the
+> `cloud`, `docs`, `www`, and `design` apps in the `livekit/web` monorepo.
+
+Import from `@repo/bytes-react` (root export) or `@repo/bytes-react/tanstack-form` (form
+sub-components). Styles come from `@repo/bytes-react/tailwind.css`, which composes
+`@repo/bytes-core`'s tokens.
+
+## Read first
+
+- [DESIGN.md](../../DESIGN.md) — canonical reference for colors, typography, spacing, radius,
+  breakpoints, elevation, semantic tokens, and the full components catalog. Read before any UI
+  work; its do's and don'ts are enforceable rules, not suggestions.
+- [Component Authoring](./stories/components/Component%20Authoring.mdx) — cross-cutting rules for
+  building and styling components (Radix wrapper pattern, CVA, `cn()`, overlay conventions,
+  destructive-confirmation pattern).
+- [STORYBOOK.md](../../STORYBOOK.md) — story and play-function authoring conventions.
+
+## Live component context
+
+A Storybook MCP server exposes component previews and props at `http://localhost:6001/mcp` once
+`turbo dev:storybook --filter=@repo/bytes-react` is running — prefer it over guessing an API from
+a component's name alone.
+
+## Component catalog
+
+Actions: Button, LinkButton, TaskButton, IconButton, LinkIconButton, TaskIconButton,
+CopyToClipboard, ConfirmDeleteIconButton, ModeToggle.
+
+Inputs: Input, Textarea, Checkbox, Switch, Select, Combobox, Command, SearchableDropdownMenu,
+FilterableList, Form, FormInput, Label.
+
+Surfaces: Card, Panel, SpotlightCard, SpotlightImage, Alert, RecipeBox, RecipeLabel,
+SectionHeading, BrowserChrome.
+
+Overlays: Dialog, AlertDialog, Sheet, Tooltip (deprecated, use ToggleTip), ToggleTip,
+TextTooltip, Toaster, Popover, HoverCard, DropdownMenu.
+
+Navigation: Tabs, ScrollArea, SkipToMainContent, BrandMenu, Footer, OverflowList.
+
+Data display: Table, Badge, Visualization.
+
+State indicators: NewBadge, StatusIndicator, Avatar, Skeleton, Spinner, EmptyStateGraphic.
+
+Utilities: Separator, Collapsible, SplitPane, Patterns, Children, Null, Link,
+LinkComponentContext, ExpressiveDemo, Logo, InferencePartnerIcon, PlanBulletIcon, HighlightedText, CodeSnippet.
+
+Theming: ThemeProvider (wraps next-themes — use this, not `next-themes` directly).
+
+Subpackages: `ai-elements/` (AI chat UI), `tanstack-form/` (TanStack Form field bindings),
+`ui/` (lower-level primitives).
+
+Icons: generated into `gen/icons/` from `@repo/bytes-core/icons/svgs/` — see the Icons Storybook
+story for the full generated set; not enumerated here.
+
+## Naming
+
+If reaching for one of these names, use the bytes name instead: `spacing` → `gap`, `color` →
+`variant`, `TextField` → `Input`, `alignItems` → `align`, `ModalHeader` → `DialogHeader`,
+`severity` → `variant`, `FormErrorMessage` → `FormMessage`.

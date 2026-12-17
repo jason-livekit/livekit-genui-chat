@@ -1,0 +1,20 @@
+# Pinned Playwright Docker image for visual regression tests.
+# Every VRT screenshot — local or CI — must be captured inside this
+# container so that OS, browser, and font rendering are identical.
+#
+# Playwright publishes images tagged by exact version:
+#   mcr.microsoft.com/playwright:v<version>-noble
+# Bump the tag when upgrading @playwright/test in package.json.
+FROM mcr.microsoft.com/playwright:v1.55.1-noble
+
+# Install system fallback fonts so any text that falls through to
+# system-ui / sans-serif renders identically across machines.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    fonts-noto-core \
+    fonts-noto-mono \
+    fonts-noto-color-emoji \
+    fontconfig \
+  && fc-cache -fv \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /work

@@ -1,0 +1,8 @@
+<box border surface="bg1" radius="lg" padding={4} gap={2}>
+  <text size="xs" caps tone="fg3">{props.label}</text>
+  <box direction="row" align="baseline" gap={1}>
+    <title size="xl">{props.value}</title>
+    {#if props.unit}<text size="sm" tone="fg3">{props.unit}</text>{/if}
+  </box>
+  {#if props.delta}<text size="xs" mono tone={props.deltaTone ?? "success"}>{props.delta}</text>{/if}
+</box>

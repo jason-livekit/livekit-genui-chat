@@ -1,0 +1,22 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "codegen": {
+      "dependsOn": ["^codegen"],
+      "outputs": ["gen/**", "stories/gen/**"],
+      "outputLogs": "new-only"
+    },
+    "dev:storybook": {
+      "env": [],
+      "dependsOn": ["codegen"],
+      "cache": false,
+      "persistent": true
+    },
+    "build:storybook": {
+      "env": [],
+      "dependsOn": ["codegen"],
+      "outputs": ["storybook-static/**"],
+      "outputLogs": "new-only"
+    }
+  }
+}

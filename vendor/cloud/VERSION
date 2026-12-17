@@ -1,0 +1,4 @@
+Cloud dashboard charts and data-display parts from origin/main (5acd4c1da 2026-10-22), 89 files
+Commit: 5acd4c1da673e436e1ef7553966635c9db8b62a4
+Stand-ins: apps/cloud/components/analytics-v2/LinkTo.tsx, apps/cloud/components/analytics-v2/TileDebugHelper.tsx
+Packages they use: @bufbuild/protobuf, @bufbuild/protobuf/codegenv2, @bufbuild/protobuf/wkt, @floating-ui/react, @repo/bytes-core/colors/raw-colors, @repo/bytes-core/colors/two-face-colors, @repo/bytes-core/fonts, @repo/bytes-react, @visx/group, @visx/legend, @visx/scale, @visx/shape, @visx/text, @visx/xychart, chart.js, chart.js/helpers, chartjs-adapter-dayjs-4/dist/chartjs-adapter-dayjs-4.esm, chartjs-plugin-annotation, chartjs-plugin-zoom, class-variance-authority, dayjs, dayjs/plugin/relativeTime, dayjs/plugin/utc, libphonenumber-js, next/dynamic, react, react-chartjs-2, react-use

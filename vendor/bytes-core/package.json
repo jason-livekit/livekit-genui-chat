@@ -1,0 +1,34 @@
+{
+  "name": "@repo/bytes-core",
+  "type": "module",
+  "exports": {
+    "./tailwind.css": "./tailwind/styles.css",
+    "./colors/raw-colors": "./colors/raw-colors.ts",
+    "./colors/two-face-colors": "./colors/two-face-colors.ts",
+    "./screens": "./screens/screens.ts",
+    "./fonts": "./src/fonts.ts"
+  },
+  "scripts": {
+    "format": "oxfmt .",
+    "lint": "oxlint -c .oxlintrc.json .",
+    "lint:fix": "oxlint --fix -c .oxlintrc.json .",
+    "codegen": "pnpm run \"/^gen:.*/\"",
+    "gen:tailwindCssFile": "tsx ./src/gen-tailwind-css.ts"
+  },
+  "devDependencies": {
+    "@repo/linter-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/chroma-js": "catalog:",
+    "@types/node": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "tailwindcss": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "chroma-js": "catalog:"
+  }
+}

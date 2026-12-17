@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "extends": ["./../../packages/linter-config/base.oxlintrc.json"],
+  "rules": {
+    "@typescript-eslint/no-explicit-any": "error",
+    "react-hooks/rules-of-hooks": "error",
+    "react-compiler/rules-of-hooks": "error",
+    "react-hooks/exhaustive-deps": "error",
+    "react/no-children-prop": "error"
+  }
+}

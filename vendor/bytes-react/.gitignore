@@ -1,0 +1,8 @@
+*storybook.log
+storybook-static
+dist
+test-results/
+playwright-report/
+
+# storybook coverage report
+/stories/Component Coverage.mdx

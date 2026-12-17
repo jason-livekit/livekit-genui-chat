@@ -1,0 +1,40 @@
+/*
+ * The Cloud dashboard's tile content area, for vendor/cloud's Frame (from apps/cloud/styles/
+ * tailwind.css in ~/code/web). Imported from dashboard.jsx, outside the Tailwind entry, so it is
+ * plain CSS: no @apply. It joins Tailwind's own `components` layer (the first line restates
+ * Tailwind's layer order, whichever stylesheet loads first), so utilities such as a chart's
+ * `col-[frame-full]!` still win.
+ */
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* Its direct child spans the full tile (charts) or sits in the main column with margins (text). */
+  .frame-content-container {
+    --frame-outer-col-width: 12px;
+    --frame-outer-left-1: 8px;
+    --frame-outer-left-2: 4px;
+    display: grid;
+    grid-template-columns:
+      [frame-full-start]
+      minmax(0px, var(--frame-outer-col-width))
+      [frame-main-start frame-graph-start]
+      minmax(0px, 1fr)
+      [frame-main-end]
+      minmax(0px, var(--frame-outer-left-1))
+      [frame-graph-end]
+      minmax(0px, var(--frame-outer-left-2))
+      [frame-full-end];
+    grid-template-rows:
+      [frame-full-start frame-main-start]
+      minmax(0px, 1fr)
+      [frame-main-end]
+      minmax(0px, 0.75rem)
+      [frame-full-end];
+    height: 100%;
+    width: 100%;
+  }
+
+  .frame-content-container > * {
+    grid-column: frame-main;
+  }
+}

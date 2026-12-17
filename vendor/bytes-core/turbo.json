@@ -1,0 +1,10 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "codegen": {
+      "env": [],
+      "outputs": ["gen/**", "tailwind/styles.flat.css"],
+      "outputLogs": "new-only"
+    }
+  }
+}
