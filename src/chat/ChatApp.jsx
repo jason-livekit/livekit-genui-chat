@@ -17,11 +17,6 @@ import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigg
 const FOOTNOTE = IN_ARTIFACT
   ? "Uses your own Claude account. Answers are live UI built from LiveKit's Bytes components, running in a locked-down worker."
   : "Answers are live UI built from LiveKit's Bytes components, running in a locked-down worker.";
-const SUGGESTIONS = [
-  'Compare plans for a team running 20 voice agents',
-  'Show a latency dashboard for my support agent',
-  'Help me pick STT, LLM and TTS providers for a phone agent',
-];
 let nextId = 1;
 
 export function ChatApp() {
@@ -135,7 +130,7 @@ export function ChatApp() {
 
           <main ref={scrollRef} onScroll={onScroll} className="flex-1 overflow-y-auto">
             {empty ? (
-              <EmptyState composer={composer} onPick={canAsk ? send : undefined} note={IN_ARTIFACT && !canAsk ? 'Claude isn\'t available in this view. Open the page on claude.ai, signed in, to chat.' : null} />
+              <EmptyState composer={composer} note={IN_ARTIFACT && !canAsk ? 'Claude isn\'t available in this view. Open the page on claude.ai, signed in, to chat.' : null} />
             ) : (
               <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-6 pt-6 pb-10">
                 {messages.map((m) =>
@@ -161,8 +156,8 @@ export function ChatApp() {
   );
 }
 
-// Shape of AI: an initial call to action with suggestions to start from.
-function EmptyState({ composer, onPick, note }) {
+// The opening screen: a heading over the composer.
+function EmptyState({ composer, note }) {
   return (
     <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col justify-center gap-7 px-6 pb-[12vh]">
       <Reveal text replay delay={120}>
@@ -170,18 +165,6 @@ function EmptyState({ composer, onPick, note }) {
       </Reveal>
       <Reveal replay delay={260}>{composer}</Reveal>
       {note && <p className="text-fg3 text-center text-sm">{note}</p>}
-      <ul className={cn('flex flex-col', !onPick && 'pointer-events-none opacity-50')}>
-        {SUGGESTIONS.map((s, i) => (
-          <li key={s} className="border-separator1 border-b last:border-b-0">
-            <Reveal text replay delay={400 + i * 120}>
-              <button type="button" onClick={() => onPick?.(s)}
-                className="text-fg3 hover:text-fg0 hover:bg-bg2 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors">
-                <WindowAppIcon className="text-fg4 size-4 shrink-0" aria-hidden="true" />{s}
-              </button>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
