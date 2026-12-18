@@ -161,7 +161,7 @@ function EmptyState({ composer, note }) {
   return (
     <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col justify-center gap-7 px-6 pb-[12vh]">
       <Reveal text replay delay={120}>
-        <h1 className="text-fg0 text-center text-3xl font-normal tracking-tight">What should we build?</h1>
+        <h1 className="text-fg0 text-center text-3xl font-normal tracking-tight">What should LiveKit build?</h1>
       </Reveal>
       <Reveal replay delay={260}>{composer}</Reveal>
       {note && <p className="text-fg3 text-center text-sm">{note}</p>}
