@@ -1,3 +1,5 @@
+<img width="1726" height="944" alt="CleanShot 2026-12-17 at 11 15 33 PM" src="https://github.com/user-attachments/assets/ced3d21b-588f-477f-a5b3-de03f913eac3" />
+
 # LiveKit GenUI Chat
 
 A chat with Claude that answers in live UI built from LiveKit's Bytes design system, modelled on
