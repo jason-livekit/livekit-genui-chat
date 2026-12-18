@@ -10,6 +10,8 @@ components. Answers build in with the "Ghost" reveal.
 Today every number in an answer is made up by the model. The next step is real data.
 `docs/GENUI-PRIMER.md` explains the whole pipeline.
 
+It works, just needs real data and a solid component catalog.
+
 ## Run
 
 ```bash
